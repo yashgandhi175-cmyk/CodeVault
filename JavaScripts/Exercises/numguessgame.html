@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Guessing Game</title>
+  </head>
+  <body>
+    <h2>Number Guessing Game</h2>
+
+    <script>
+        let systemNumber = Math.floor(Math.random() * 10) + 1;
+        let userNumber;
+
+        do {
+            userNumber = parseInt(prompt("Guess the number between 1 and 10:"));
+
+            if (userNumber < systemNumber) {
+                console.log("Too Low! Try Again.");
+            }
+            else if (userNumber > systemNumber) {
+                console.log("Too High! Try Again.");
+            }
+            else {
+                console.log("Congratulations! Correct Guess.");
+            }
+
+        } while (userNumber !== systemNumber);
+
+   </script>
+  </body>
+</html>
+
+
+

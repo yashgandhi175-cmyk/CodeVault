@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let n = parseInt(prompt("How many terms?"));
+
+      let a = 0;
+      let b = 1;
+
+      let sequence = [];
+
+      for (let i = 1; i <= n; i++) {
+        sequence.push(a);
+
+        let temp = a + b;
+        a = b;
+        b = temp;
+      }
+
+      console.log("Fibonacci sequence:", sequence.join(", "));
+    </script>
+  </body>
+</html>
