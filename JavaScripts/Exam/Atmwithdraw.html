@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let balance = 10000;
+      let choice;
+      let amount;
+
+      do {
+        console.log("----- ATM MENU -----");
+        console.log("1. Check Balance");
+        console.log("2. Deposit Money");
+        console.log("3. Withdraw Money");
+        console.log("4. Exit");
+
+        choice = Number(prompt("Enter your choice:"));
+
+        switch (choice) {
+          case 1:
+            console.log("Your Balance is: Rs." + balance);
+            break;
+
+          case 2:
+            amount = Number(prompt("Enter deposit amount:"));
+
+            if (amount > 0) {
+              balance = balance + amount;
+              console.log("Money Deposited Successfully");
+              console.log("New Balance: Rs." + balance);
+            } else {
+              console.log("Invalid Deposit Amount");
+            }
+            break;
+
+          case 3:
+            amount = Number(prompt("Enter withdrawal amount:"));
+
+            if (amount <= 0) {
+              console.log("Invalid Amount");
+            } else if (amount % 100 != 0) {
+              console.log("Amount must be a multiple of 100");
+            } else if (amount > balance) {
+              console.log("Insufficient Balance");
+            } else {
+              balance = balance - amount;
+              console.log("Money Withdrawn Successfully");
+              console.log("Remaining Balance: Rs." + balance);
+            }
+            break;
+
+          case 4:
+            console.log("Thank you for using ATM");
+            break;
+
+          default:
+            console.log("Invalid Choice");
+        }
+      } while (choice != 4);
+    </script>
+  </body>
+</html>

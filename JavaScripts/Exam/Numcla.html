@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let num = Number(prompt("Enter a number:"));
+
+      if (num > 0) {
+        console.log("Positive Number");
+      } else if (num < 0) {
+        console.log("Negative Number");
+      } else {
+        console.log("Zero");
+      }
+
+      if (num != 0) {
+        if (num % 2 == 0) {
+          console.log("Even Number");
+        } else {
+          console.log("Odd Number");
+        }
+      }
+      if (num % 3 == 0 && num % 5 == 0) {
+        console.log("Divisible by both 3 and 5");
+      } else {
+        console.log("Not divisible by both 3 and 5");
+      }
+
+      if ((num >= 10 && num <= 99) || (num <= -10 && num >= -99)) {
+        console.log("Two-digit Number");
+      } else if ((num >= 100 && num <= 999) || (num <= -100 && num >= -999)) {
+        console.log("Three-digit Number");
+      } else {
+        console.log("Other Number");
+      }
+    </script>
+  </body>
+</html>

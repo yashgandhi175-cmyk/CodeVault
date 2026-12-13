@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let str = prompt("Enter a sentence:");
+
+      let vowelCount = 0;
+      let consonantCount = 0;
+      let spaceCount = 0;
+      let charCount = 0;
+      let reverse = "";
+
+      const vowels = "aeiouAEIOU";
+
+      for (let i = 0; i < str.length; i++) {
+        let ch = str[i];
+
+        if (ch == " ") {
+          spaceCount++;
+        } else {
+          charCount++;
+
+          if (vowels.includes(ch)) {
+            vowelCount++;
+          } else if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z")) {
+            consonantCount++;
+          }
+        }
+      }
+      for (let i = str.length - 1; i >= 0; i--) {
+        reverse = reverse + str[i];
+      }
+
+      let word = "";
+      let longest = "";
+
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] == " ") {
+          if (word.length > longest.length) {
+            longest = word;
+          }
+
+          word = "";
+        } else {
+          word = word + str[i];
+        }
+      }
+
+      if (word.length > longest.length) {
+        longest = word;
+      }
+
+      console.log("Characters: " + charCount);
+      console.log("Vowels: " + vowelCount);
+      console.log("Consonants: " + consonantCount);
+      console.log("Spaces: " + spaceCount);
+      console.log("Reverse: " + reverse);
+      console.log("Longest Word: " + longest);
+    </script>
+  </body>
+</html>
