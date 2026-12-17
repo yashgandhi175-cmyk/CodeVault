@@ -1,3 +1,4 @@
+
 let display = document.getElementById("display");
 
 function appendToDisplay(value) {
@@ -10,22 +11,27 @@ function clearDisplay() {
 
 function calculate() {
     let exp = display.value;
-    let a, b;
+    let numbers = exp.split(/([+\-*/])/);
 
-    if (exp.includes("+")) {
-        a = exp.split("+");
-        display.value = Number(a[0]) + Number(a[1]);
+    let result = Number(numbers[0]);
+
+    for (let i = 1; i < numbers.length; i += 2) {
+        let operator = numbers[i];
+        let num = Number(numbers[i + 1]);
+
+        if (operator === "+") {
+            result += num;
+        }
+        else if (operator === "-") {
+            result -= num;
+        }
+        else if (operator === "*") {
+            result *= num;
+        }
+        else if (operator === "/") {
+            result /= num;
+        }
     }
-    else if (exp.includes("-")) {
-        a = exp.split("-");
-        display.value = Number(a[0]) - Number(a[1]);
-    }
-    else if (exp.includes("*")) {
-        a = exp.split("*");
-        display.value = Number(a[0]) * Number(a[1]);
-    }
-    else if (exp.includes("/")) {
-        a = exp.split("/");
-        display.value = Number(a[0]) / Number(a[1]);
-    }
+
+    display.value = result;
 }
